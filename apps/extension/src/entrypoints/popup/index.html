@@ -1,0 +1,31 @@
+<!doctype html>
+<html class="h-144 w-96 bg-orange-300/75" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SD Quick - Popup</title>
+    <meta name="manifest.type" content="browser_action" />
+    <style>
+      html {
+        --c1: #fff8;
+        --c2: transparent;
+
+        background-image: repeating-linear-gradient(
+          -45deg,
+          var(--c1),
+          var(--c1) 16px,
+          var(--c2) 16px,
+          var(--c2) 32px
+        );
+      }
+    </style>
+  </head>
+  <body class="flex size-full flex-col gap-2 p-2">
+    <h1
+      class="self-center rounded-full bg-white px-2.5 text-center text-lg font-bold text-orange-500 uppercase">
+      SD-Quick
+    </h1>
+    <div class="flex-1 rounded-xl border border-orange-300 bg-white" id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

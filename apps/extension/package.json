@@ -18,16 +18,18 @@
     "postinstall": "wxt prepare"
   },
   "dependencies": {
+    "@tanstack/react-router": "^1.168.10",
     "react": "~19.1",
     "react-dom": "~19.1"
   },
   "devDependencies": {
     "@semantic-release/exec": "^7.1.0",
     "@tailwindcss/vite": "^4.1.5",
+    "@tanstack/router-plugin": "^1.167.12",
     "@types/react": "~19.1",
     "@types/react-dom": "~19.1",
+    "@vitejs/plugin-react": "^5.1.4",
     "@wxt-dev/auto-icons": "^1.1",
-    "@wxt-dev/module-react": "^1.2",
     "conventional-changelog-conventionalcommits": "^9.0.0",
     "semantic-release": "^24.2.4",
     "tailwindcss": "^4.2",

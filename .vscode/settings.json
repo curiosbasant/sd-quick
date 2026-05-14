@@ -10,10 +10,17 @@
   "editor.formatOnSave": true,
   "editor.formatOnSaveMode": "file",
   "js/ts.tsdk.path": "node_modules/typescript/lib",
-  "tailwindCSS.classFunctions": ["(.+).classList.(add|remove)", "cn", "cx", "tv"],
+  "tailwindCSS.classFunctions": ["(.+).classList.(add|remove|toggle)", "cn", "cx", "tv"],
   "tailwindCSS.experimental.classRegex": [["className ?\\=([^;]*)", "'([^']*)'"]],
   "tailwindCSS.experimental.configFile": {
-    "apps/extension/src/assets/tailwind.css": "apps/extension/src/entrypoints/**",
+    "apps/extension/src/assets/tailwind.css": [
+      "apps/extension/src/entrypoints/*.content/**",
+      "apps/extension/src/entrypoints/*.content.*"
+    ],
+    "apps/extension/src/entrypoints/popup/tailwind.css": [
+      "apps/extension/src/entrypoints/popup/index.html",
+      "apps/extension/src/entrypoints/popup/**/*.tsx"
+    ],
     "apps/mobile/src/styles.css": "apps/mobile/src/**/*.tsx"
   }
 }

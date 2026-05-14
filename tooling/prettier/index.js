@@ -48,7 +48,8 @@ const config = {
 
   overrides: [
     {
-      files: 'apps/extension/**',
+      files: 'apps/extension/src/entrypoints/**',
+      excludeFiles: 'apps/extension/src/entrypoints/popup/**',
       options: {
         tailwindStylesheet: path.join(
           import.meta.dirname,
@@ -57,7 +58,16 @@ const config = {
       },
     },
     {
-      files: 'apps/mobile/**',
+      files: 'apps/extension/src/entrypoints/popup/**',
+      options: {
+        tailwindStylesheet: path.join(
+          import.meta.dirname,
+          '../../apps/extension/src/entrypoints/popup/tailwind.css',
+        ),
+      },
+    },
+    {
+      files: 'apps/mobile/src/**/*.tsx',
       options: {
         tailwindStylesheet: path.join(import.meta.dirname, '../../apps/mobile/src/styles.css'),
       },

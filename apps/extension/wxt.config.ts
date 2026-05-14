@@ -1,5 +1,7 @@
 import { defineConfig } from 'wxt'
-import tailwindcss from '@tailwindcss/vite'
+import vitePluginTailwindCss from '@tailwindcss/vite'
+import { tanstackRouter as vitePluginTanstackRouter } from '@tanstack/router-plugin/vite'
+import vitePluginReact from '@vitejs/plugin-react'
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
@@ -28,10 +30,19 @@ export default defineConfig({
     short_name: 'SD Quick',
     author: { email: 'basantbrpl@gmail.com' },
   }),
-  modules: ['@wxt-dev/auto-icons', '@wxt-dev/module-react'],
+  modules: ['@wxt-dev/auto-icons'],
   srcDir: 'src',
   vite: () => ({
-    plugins: [tailwindcss()],
+    plugins: [
+      vitePluginTailwindCss(),
+      vitePluginTanstackRouter({
+        target: 'react',
+        autoCodeSplitting: true,
+        routesDirectory: './src/entrypoints/popup/routes',
+        generatedRouteTree: './src/entrypoints/popup/routeTree.gen.ts',
+      }),
+      vitePluginReact(),
+    ],
   }),
   webExt: {
     // prevent auto opening the browser
