@@ -2,7 +2,7 @@ import '~/assets/tailwind.css'
 
 import type { ContentScriptContext } from 'wxt/utils/content-script-context'
 
-import { createButton, getCurrentSdSegment, setFavicon } from '~/utils'
+import { createButton, setFavicon } from '~/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*'],
@@ -55,7 +55,7 @@ function handleBlankPages(ctx: ContentScriptContext) {
 
 function handlePopupLogin() {
   const popup = window.open(
-    `${getCurrentSdSegment()}/Home/Public2/OfficeLoginNew.aspx`,
+    `../Public2/OfficeLoginNew.aspx`,
     'popup-login',
     'popup=1,toolbar=0,location=0,menubar=0,scrollbars=1,status=1,width=500,height=650',
   )
