@@ -2,7 +2,7 @@
   "conventionalCommits.promptBody": false,
   "conventionalCommits.promptFooter": false,
   "conventionalCommits.scopes": ["ext", "mobile"],
-  "cSpell.words": ["conventionalcommits", "ShalaDarpan"],
+  "cSpell.words": ["conventionalcommits", "ShalaDarpan", "UDISE"],
   "editor.codeActionsOnSave": {
     "source.sortImports": "never"
   },

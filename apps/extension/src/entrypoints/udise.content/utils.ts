@@ -1,21 +1,38 @@
 import { readClipboardText, responseJson } from '~/utils'
 
+// #region ShalaDarpan Utils
+
+export async function getSdClipboardStudents() {
+  const studentProfileRaw =
+    localStorage.getItem('sd_student_profiles') || (await refreshShalaDarpanDetails())
+
+  const lines = studentProfileRaw.split(navigator.userAgent.includes('Windows') ? '\r\n' : '\n')
+  return lines.map(processRow)
+}
+
 export async function getShalaDarpanStudent(pen: string) {
   let studentData = window.__sd_profiles_cache?.get(pen)
   if (studentData) return studentData
 
-  let studentProfileRaw = localStorage.getItem('sd_student_profiles')
-  if (!studentProfileRaw) studentProfileRaw = await refreshShalaDarpanDetails()
+  const studentProfileRaw =
+    localStorage.getItem('sd_student_profiles') || (await refreshShalaDarpanDetails())
   window.__sd_profiles_cache ??= new Map()
 
   const lines = studentProfileRaw.split(navigator.userAgent.includes('Windows') ? '\r\n' : '\n')
-  const data = lines.find((r) => r.includes(pen))?.split('\t')
-  if (!data?.[0]) throw new Error(`ShalaDarpan details for pen ${pen} not found!`)
+  const rawRow = lines.find((r) => r.includes(pen))
+  if (!rawRow) throw new Error(`ShalaDarpan details for pen ${pen} not found!`)
 
+  studentData = processRow(rawRow)
+  window.__sd_profiles_cache.set(pen, studentData)
+  return studentData
+}
+
+function processRow(rawRow: string) {
   const [
     _pen, // unused
     srn,
     doa,
+    standard,
     studentName,
     fName,
     mName,
@@ -27,15 +44,17 @@ export async function getShalaDarpanStudent(pen: string) {
     address,
     age,
     schoolDistance,
-  ] = data
-  studentData = {
+  ] = rawRow.split('\t')
+
+  return {
     srn,
-    doa,
+    doa: refineDateForUdise(doa),
+    standard,
     studentName,
     fName,
     mName,
     gender,
-    dob,
+    dob: refineDateForUdise(dob),
     rollNumber,
     category,
     mobileNumber,
@@ -43,8 +62,13 @@ export async function getShalaDarpanStudent(pen: string) {
     age,
     schoolDistance,
   }
-  window.__sd_profiles_cache.set(pen, studentData)
-  return studentData
+}
+
+// #endregion
+
+function refineDateForUdise(date: string) {
+  const [day, month, year] = date.split('-')
+  return `${day.padStart(2, '0')}/${month.padStart(2, '0')}/${year.length === 2 ? '20' + year : year}`
 }
 
 export async function getUdiseStudent(pen: string) {
@@ -67,6 +91,12 @@ async function cacheUdiseStudents() {
   for (const student of result.data) {
     window.__udise_student_cache.set(student.studentCodeNat, student)
   }
+}
+
+export async function getUdiseClassStudents(cls: number) {
+  return udiseGet<UdiseClassStudent[]>(
+    `https://sdms.udiseplus.gov.in/p2/api/cy/students/${getSchoolId()}/${cls}`,
+  )
 }
 
 export async function refreshShalaDarpanDetails() {

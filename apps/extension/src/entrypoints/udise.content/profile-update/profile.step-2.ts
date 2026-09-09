@@ -24,7 +24,7 @@ async function abc(profile: UdiseClassStudent, payload: Record<Step2, string>) {
       academicStream: profile.classId > 10 ? 1 : 0, // arts
       admnNumber: payload.srn,
       rollNumber: payload.rollNumber,
-      admnStartDate: payload.doa.replace(/-/g, '/'),
+      admnStartDate: payload.doa,
       attendancePy,
       classPY, // class of previous year
       enrStatusPY, // previous year study status

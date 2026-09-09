@@ -18,7 +18,7 @@ async function abc(profile: UdiseClassStudent, payload: Record<Step1, string>) {
     studentId: profile.studentId,
     schoolId: profile.schoolId,
     gender: getMatchingPosition(['M', 'F', 'T'], profile.gender, payload.gender),
-    dob: payload.dob ? payload.dob.replace(/-/g, '/') : profile.dob,
+    dob: payload.dob || profile.dob,
     motherName: payload.mName || profile.motherName,
     fatherName: payload.fName || profile.fatherName,
     guardianName: profile.guardianName,
