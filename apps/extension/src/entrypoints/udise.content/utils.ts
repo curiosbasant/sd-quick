@@ -29,7 +29,7 @@ export async function getShalaDarpanStudent(pen: string) {
 
 function processRow(rawRow: string) {
   const [
-    _pen, // unused
+    pen,
     srn,
     doa,
     standard,
@@ -47,8 +47,9 @@ function processRow(rawRow: string) {
   ] = rawRow.split('\t')
 
   return {
+    udisePen: pen,
     srn,
-    doa: refineDateForUdise(doa),
+    doa: doa ? refineDateForUdise(doa) : '01/04/2026',
     standard,
     studentName,
     fName,

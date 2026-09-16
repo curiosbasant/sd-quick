@@ -38,7 +38,8 @@ async function abc(profile: UdiseClassStudent, payload: Record<Step1, string>) {
     aayBplYN: profile.aayBplYN,
     ewsYN: profile.ewsYN,
     cwsnYN: profile.cwsnYN,
-    natIndYN: profile.natIndYN,
+    natIndYN: 1, // treat all students as indian national
+    natOtherCountry: null,
     impairmentType: profile.impairmentType,
     impairmentPercent: profile.impairmentPercent,
     disabilityCerti: profile.disabilityCerti,
@@ -60,32 +61,38 @@ async function abc(profile: UdiseClassStudent, payload: Record<Step1, string>) {
     )
 
   let result = await makeRequest()
-  if (result.status || result.error.type !== 'error_duplicate_student_mobile_maximum_use')
-    return result
-  console.log('Retrying error_duplicate_student_mobile_maximum_use error,', result.error)
-  await sleep(3000)
+  if (result.status) return result
 
-  // first try clearing secondary mobile
-  result = await makeRequest({ secondaryMobile: '' })
-  if (result.status || result.error.type !== 'error_duplicate_student_mobile_maximum_use')
-    return result
-  console.log('Retrying error_duplicate_student_mobile_maximum_use error,', result.error)
-  await sleep(3000)
+  switch (result.error.type) {
+    // AADHAAR number cannot be modified as the APAAR ID has already been generated or a request for its generation has been submitted (ER1043)
+    case 'apaar_gen_error': {
+      await sleep(2000)
+      result = await makeRequest({ dob: profile.dob })
+      if (result.status) return result
+      throw new Error(result.error.message)
+    }
 
-  // try to not change the same numbers
-  result = await makeRequest({
-    primaryMobile: profile.primaryMobile,
-    secondaryMobile: profile.secondaryMobile,
-  })
-  if (result.status || result.error.type !== 'error_duplicate_student_mobile_maximum_use')
-    return result
-  console.log('Retrying error_duplicate_student_mobile_maximum_use error,', result.error)
-  await sleep(3000)
+    // Mobile/alternate number is already registered with 5 students. Please use correct parent/student mobile number to proceed (ER1065)
+    case 'error_duplicate_student_mobile_maximum_use': {
+      for (const retryOption of [
+        { secondaryMobile: '' }, // try clearing secondary mobile
+        {
+          // try not to change the mobile numbers
+          primaryMobile: profile.primaryMobile,
+          secondaryMobile: profile.secondaryMobile,
+        },
+        { primaryMobile: '9999999999', secondaryMobile: '' }, // try with dummy number
+      ]) {
+        await sleep(2000)
+        result = await makeRequest(retryOption)
+        if (result.status) return result
+      }
+      throw new Error(result.error.message)
+    }
 
-  // try with dummy number
-  result = await makeRequest({ primaryMobile: '9999999999', secondaryMobile: '' })
-
-  return result
+    default:
+      throw new Error(result.error.message)
+  }
 }
 
 function getMatchingPosition<T>(list: T[], defaultValue: number, value?: T) {

@@ -1,8 +1,10 @@
 import type { ContentScriptDefinition } from 'wxt'
 
+import { registerAltClickHandler, sleep } from '~/utils'
 import { handleAddStudent } from './add-student'
 import { handleProfileUpdate } from './profile-update'
-import { refreshShalaDarpanDetails } from './utils'
+import { completeStudentGeneralProfile } from './profile-update/profile.step-1'
+import { getSdClipboardStudents, getUdiseStudent, refreshShalaDarpanDetails } from './utils'
 
 export default {
   matches: ['https://sdms.udiseplus.gov.in/*'],
@@ -24,6 +26,8 @@ function checkUrlHash(hash: string) {
     handleProfileUpdate()
   } else if (/#\/school\/(\d+)\/schoolDashboard\/cy/.test(hash)) {
     handleAddStudent()
+  } else if (/#\/school\/(\d+)\/listAllStudentCy/.test(hash)) {
+    completeActiveStudentsGeneralProfile(abortController.signal)
   }
 
   return () => abortController.abort('Page Navigated')
@@ -31,17 +35,39 @@ function checkUrlHash(hash: string) {
 
 function registerGlobalListeners(signal: AbortSignal) {
   // refresh shaladarpan cache details
-  const schoolHead = document.querySelector<HTMLUListElement>(
+  const schoolHead = registerAltClickHandler(
     'app-welcome-user-details1 ul.WelcomeSchool',
+    refreshShalaDarpanDetails,
+    signal,
   )
   if (schoolHead) {
-    schoolHead.addEventListener(
-      'click',
-      async (ev) => {
-        if (ev.altKey) await refreshShalaDarpanDetails()
-      },
-      { signal },
-    )
     console.info('Registered refreshShalaDarpanDetails() on school head!')
+  }
+}
+
+function completeActiveStudentsGeneralProfile(signal: AbortSignal) {
+  const listH4 = registerAltClickHandler(
+    'app-listallstudent-cy .card-header h4',
+    async () => {
+      const students = await getSdClipboardStudents()
+
+      for (const s of students) {
+        if (!/^\d/.test(s.udisePen)) continue
+
+        const udiseStudent = await getUdiseStudent(s.udisePen)
+        if (udiseStudent.formStatus > 0) continue
+
+        await completeStudentGeneralProfile(udiseStudent, s)
+        console.log(
+          `${udiseStudent.classDesc + udiseStudent.sectionDesc}, ${udiseStudent.studentName}`,
+        )
+        await sleep(2000)
+      }
+      console.log('All done!')
+    },
+    signal,
+  )
+  if (listH4) {
+    console.info('Registered completeActiveStudentsGeneralProfile')
   }
 }

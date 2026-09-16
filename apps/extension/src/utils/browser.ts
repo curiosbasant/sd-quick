@@ -67,6 +67,25 @@ export function observeShiftKey(options?: {
   return state
 }
 
+export function registerAltClickHandler<T extends HTMLElement>(
+  selector: string,
+  handler: (ev: PointerEvent) => Promise<any>,
+  signal?: AbortSignal,
+) {
+  const elem = document.querySelector<T>(selector)
+  if (!elem) return false
+
+  let isPending = false
+  const listener = async (ev: PointerEvent) => {
+    if (isPending || !ev.altKey) return
+    isPending = true
+    await handler(ev)
+    isPending = false
+  }
+  elem.addEventListener('click', listener, { signal })
+  return true
+}
+
 export function setFormElementValue<T extends HTMLInputElement | HTMLSelectElement | RadioNodeList>(
   elements: HTMLFormControlsCollection,
   name: string | string[],
