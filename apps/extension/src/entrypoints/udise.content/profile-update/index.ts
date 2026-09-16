@@ -1,6 +1,5 @@
 import { sleep } from '~/utils'
 import { completeStudentProfile } from './profile.complete'
-import { refreshShalaDarpanDetails } from '../utils'
 
 export function handleProfileUpdate() {
   // complete single student profile
@@ -16,15 +15,6 @@ export function handleProfileUpdate() {
 
     const pen = target.textContent?.trim()
     if (pen) await completeStudentProfile(pen, td.parentElement as HTMLTableRowElement)
-  })
-
-  // refresh shaladarpan cache details
-  const schoolHead = document.querySelector<HTMLUListElement>(
-    'app-welcome-user-details1 ul.WelcomeSchool',
-  )
-  if (!schoolHead) console.error('school head not found!')
-  schoolHead?.addEventListener('click', async (ev) => {
-    if (ev.altKey) await refreshShalaDarpanDetails()
   })
 
   // complete all students in a class
