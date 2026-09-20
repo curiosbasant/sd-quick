@@ -1,4 +1,5 @@
-import { createButton, downloadFile, formatOrdinal, makeSdRequest, scrapeTable } from '~/utils'
+import { makeRequest } from '~/features/shaladarpan/utils/request'
+import { createButton, downloadFile, formatOrdinal, scrapeTable } from '~/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/StudentAttendence.aspx'],
@@ -69,7 +70,7 @@ function getData(selects: Record<'session' | 'class' | 'section' | 'month', HTML
         month: selects.month.options[monthValue - 1].text.slice(0, 3), // make month shorter
         rows: scrapeTable('#ContentPlaceHolder1_footer2_gvattendence', doc).slice(1), // remove header
       })
-      promises.push(makeSdRequest(params).then(formatRows))
+      promises.push(makeRequest(params).then(formatRows))
     }
   }
 

@@ -1,11 +1,12 @@
 import type { ContentScriptDefinition } from 'wxt'
-import { processInParallel } from '~/utils/general'
-import { makeSdRequest, makeSdCachedRequest } from '~/utils/request'
+
+import { makeCachedRequest, makeRequest } from '~/features/shaladarpan/utils/request'
+import { processInParallel } from '~/utils'
 
 declare global {
   interface Window {
-    makeSdRequest: typeof makeSdRequest
-    makeSdCachedRequest: typeof makeSdCachedRequest
+    makeRequest: typeof makeRequest
+    makeSdCachedRequest: typeof makeCachedRequest
     processInParallel: typeof processInParallel
     timeInSecondsAfterSessionOut: number
   }
@@ -16,8 +17,8 @@ export default {
   world: 'MAIN',
   main() {
     // Expose utility functions
-    window.makeSdRequest = makeSdRequest
-    window.makeSdCachedRequest = makeSdCachedRequest
+    window.makeRequest = makeRequest
+    window.makeSdCachedRequest = makeCachedRequest
     window.processInParallel = processInParallel
     // Infinite session timeout
     window.timeInSecondsAfterSessionOut = Infinity

@@ -1,6 +1,6 @@
-import { parseHtmlString } from './parsers'
+import { parseHtmlString, resolveDocument } from '~/utils'
 
-export async function makeSdCachedRequest(
+export async function makeCachedRequest(
   key: string,
   payload: Record<string, string | number> | HTMLInputElement,
   url = location.pathname,
@@ -28,7 +28,7 @@ export async function makeSdCachedRequest(
   return response.text().then(parseHtmlString)
 }
 
-export function makeSdRequest(
+export function makeRequest(
   payload: Record<string, string | number> | HTMLElement,
   url = location.pathname,
 ) {
@@ -49,14 +49,4 @@ function toFormData(payload: Record<string, string | number> | HTMLElement) {
         (fd, [key, value]) => (fd.set(key, value.toString()), fd),
         new FormData(form1),
       )
-}
-
-export function responseJson(res: Response) {
-  if (res.ok) return res.json()
-  throw new Error(`HTTP error! status: ${res.status}`)
-}
-
-export function resolveDocument(res: Response) {
-  if (res.ok) return res.text().then(parseHtmlString)
-  throw new Error('Response not okay!')
 }

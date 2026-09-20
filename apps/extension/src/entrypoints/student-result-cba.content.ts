@@ -1,6 +1,7 @@
 import type { ContentScriptDefinition } from 'wxt'
 
-import { createButton, makeSdRequest, sleep } from '~/utils'
+import { makeRequest } from '~/features/shaladarpan/utils/request'
+import { createButton, sleep } from '~/utils'
 
 export default {
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/SKBK_Student_SAReportCard_Final_*.aspx'],
@@ -44,7 +45,7 @@ async function handlePrintingAllResults() {
 
   let popup
   for (const element of printResultButtons) {
-    await makeSdRequest(element)
+    await makeRequest(element)
     popup = window.open(
       'SKBKStudentReportCardSA_New_Final_2026.aspx',
       'cba-result',

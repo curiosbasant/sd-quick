@@ -1,7 +1,7 @@
 import { getStudentsFromClipboard } from '~/features/shaladarpan/query'
 import { getClassStudents, getSchoolId } from '~/features/udise/query'
 import { udisePost } from '~/features/udise/utils/request'
-import { sleep } from '~/utils/general'
+import { sleep } from '~/utils'
 
 export async function handleAddStudent() {
   const firstClassLabel = document.querySelector<HTMLTableCellElement>(

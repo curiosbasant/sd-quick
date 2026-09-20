@@ -1,4 +1,4 @@
-import { responseJson } from '~/utils/request'
+import { responseJson } from '~/utils'
 
 export function udiseGet<T>(
   url: string | URL,

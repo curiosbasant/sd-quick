@@ -2,7 +2,8 @@ import '~/assets/tailwind.css'
 
 import type { ContentScriptContext } from 'wxt/utils/content-script-context'
 
-import { createButton, downloadFile, makeSdRequest, resolveDocument, setFavicon } from '~/utils'
+import { makeRequest } from '~/features/shaladarpan/utils/request'
+import { createButton, downloadFile, resolveDocument, setFavicon } from '~/utils'
 import { onMessage } from '~/utils/messaging'
 
 export default defineContentScript({
@@ -42,7 +43,7 @@ export default defineContentScript({
 })
 
 async function getPeeoEnrollment(peeoCode: string): Promise<[string, string, string]> {
-  await makeSdRequest({ ctl00$ddlworkas: peeoCode })
+  await makeRequest({ ctl00$ddlworkas: peeoCode })
   const doc = await fetch('GenderWiseSchoolStudentReport.aspx').then(resolveDocument)
   const totalBoys = doc.querySelector('#ContentPlaceHolder1_lbltotal_Boys')?.textContent || '0',
     totalGirls = doc.querySelector('#ContentPlaceHolder1_lbltotal_Girls')?.textContent || '0',

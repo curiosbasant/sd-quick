@@ -1,4 +1,5 @@
-import { makeSdRequest, randomBetween } from '~/utils'
+import { makeRequest } from '~/features/shaladarpan/utils/request'
+import { randomBetween } from '~/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/StudentDailypresence.aspx'],
@@ -42,7 +43,7 @@ async function handleInputBlur(ev: FocusEvent) {
   if (!editBtn) return
 
   // This is to put extra required fields
-  const res = await makeSdRequest({
+  const res = await makeRequest({
     ctl00$ScriptManager1: 'ctl00$ContentPlaceHolder1$UpdatePanel4|' + editBtn.name,
     [`${editBtn.name}.x`]: randomBetween(2, 20),
     [`${editBtn.name}.y`]: randomBetween(2, 20),

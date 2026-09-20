@@ -1,6 +1,7 @@
 import type { ContentScriptDefinition } from 'wxt'
 
-import { createButton, makeSdCachedRequest, printContent, processInParallel } from '~/utils'
+import { makeCachedRequest } from '~/features/shaladarpan/utils/request'
+import { createButton, printContent, processInParallel } from '~/utils'
 
 export default {
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/AllStudentResult.aspx'],
@@ -67,7 +68,7 @@ function getVerifiedStudentsPrintResultButton() {
 }
 
 async function getResultFor(key: string, printResultButton: HTMLInputElement) {
-  const doc = await makeSdCachedRequest(key, printResultButton)
+  const doc = await makeCachedRequest(key, printResultButton)
   // This is the printable content
   const div = doc.querySelector<HTMLDivElement>('.modal-body:has(table)')
   if (!div) return '<p>Session Out</p>'
