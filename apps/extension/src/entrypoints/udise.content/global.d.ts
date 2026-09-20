@@ -1,7 +1,7 @@
+import { Step1 } from '~/features/udise/profile-update/profile.step-1'
+import { Step2 } from '~/features/udise/profile-update/profile.step-2'
+import { Step3 } from '~/features/udise/profile-update/profile.step-3'
 import { UdiseStudent } from '~/features/udise/types'
-import { Step1 } from './profile-update/profile.step-1'
-import { Step2 } from './profile-update/profile.step-2'
-import { Step3 } from './profile-update/profile.step-3'
 
 declare global {
   interface Window {

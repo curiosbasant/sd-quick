@@ -1,30 +1,22 @@
-import { sleep } from '~/utils'
-import { completeStudentProfile } from './profile.complete'
+import { completeStudentProfile } from '~/features/udise/profile-update'
+import { registerAltClickHandler, sleep } from '~/utils'
 
 export function handleProfileUpdate() {
   // complete single student profile
-  const tbody = document.querySelector<HTMLTableElement>(
+  registerAltClickHandler(
     'app-student-tracking-cy div.example-container.table-responsive tbody',
+    async (ev) => {
+      const target = ev.target as HTMLElement
+      const td = target.closest('td')
+      if (td?.cellIndex !== 1 || target.nodeName !== 'P') return
+
+      const pen = target.textContent?.trim()
+      if (pen) await completeStudentProfile(pen, td.parentElement as HTMLTableRowElement)
+    },
   )
-  tbody?.addEventListener('click', async (ev) => {
-    if (!ev.altKey) return
-
-    const target = ev.target as HTMLElement
-    const td = target.closest('td')
-    if (td?.cellIndex !== 1 || target.nodeName !== 'P') return
-
-    const pen = target.textContent?.trim()
-    if (pen) await completeStudentProfile(pen, td.parentElement as HTMLTableRowElement)
-  })
 
   // complete all students in a class
-  const classSearchLabelListItem = document.querySelector<HTMLUListElement>(
-    'app-student-tracking-cy ul.sectionSearch > li',
-  )
-  if (!classSearchLabelListItem) console.error('classSearchLabelListItem not found!')
-  classSearchLabelListItem?.addEventListener('click', async (ev) => {
-    if (!ev.altKey) return
-
+  registerAltClickHandler('app-student-tracking-cy ul.sectionSearch > li', async (ev) => {
     const classSearchValue = (
       (ev.currentTarget as HTMLElement)?.nextElementSibling?.firstElementChild as HTMLSelectElement
     ).value

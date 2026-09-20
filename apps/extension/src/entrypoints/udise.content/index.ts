@@ -4,11 +4,11 @@ import {
   getStudentsFromClipboard,
   resetStudentDetailsFromClipboard,
 } from '~/features/shaladarpan/query'
+import { completeStudentGeneralProfile } from '~/features/udise/profile-update/profile.step-1'
 import { getStudentByPen } from '~/features/udise/query'
 import { registerAltClickHandler, sleep } from '~/utils'
 import { handleAddStudent } from './add-student'
 import { handleProfileUpdate } from './profile-update'
-import { completeStudentGeneralProfile } from './profile-update/profile.step-1'
 
 export default {
   matches: ['https://sdms.udiseplus.gov.in/*'],
