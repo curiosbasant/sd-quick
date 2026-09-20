@@ -1,17 +1,18 @@
+import type { UdiseStudent } from '~/features/udise/types'
+import { handleResult, udisePost } from '~/features/udise/utils/request'
 import { sleep } from '~/utils'
-import { handleResult, UdiseClassStudent, udisePost } from '../utils'
 
 export type Step1 = 'fName' | 'mName' | 'dob' | 'gender' | 'mobileNumber' | 'address' | 'category'
 
 export async function completeStudentGeneralProfile(
-  profile: UdiseClassStudent,
+  profile: UdiseStudent,
   payload: Record<Step1, string>,
 ) {
   const result = await abc(profile, payload)
   return handleResult(result, '☑️ General Profile Completed!')
 }
 
-async function abc(profile: UdiseClassStudent, payload: Record<Step1, string>) {
+async function abc(profile: UdiseStudent, payload: Record<Step1, string>) {
   const options = {
     classId: profile.classId,
     sectionId: profile.sectionId,

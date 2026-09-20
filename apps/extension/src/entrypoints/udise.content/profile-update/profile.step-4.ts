@@ -1,7 +1,8 @@
-import { handleResult, UdiseClassStudent, udisePost } from '../utils'
+import type { UdiseStudent } from '~/features/udise/types'
+import { handleResult, udisePost } from '~/features/udise/utils/request'
 
 // Only for class 9 and 10 class
-export async function completeStudentVocationalProfile(profile: UdiseClassStudent) {
+export async function completeStudentVocationalProfile(profile: UdiseStudent) {
   if (profile.classId !== 9 && profile.classId !== 10) return
 
   const result = await udisePost(
@@ -18,7 +19,7 @@ export async function completeStudentVocationalProfile(profile: UdiseClassStuden
   return handleResult(result, '☑️ Vocational Profile Completed!')
 }
 
-export async function completeStudentProfilePreview(profile: UdiseClassStudent) {
+export async function completeStudentProfilePreview(profile: UdiseStudent) {
   const result = await udisePost(
     `https://sdms.udiseplus.gov.in/p2/api/v2/students/submit/${profile.studentId}`,
     profile.studentId,

@@ -1,10 +1,14 @@
 import type { ContentScriptDefinition } from 'wxt'
 
+import {
+  getStudentsFromClipboard,
+  resetStudentDetailsFromClipboard,
+} from '~/features/shaladarpan/query'
+import { getStudentByPen } from '~/features/udise/query'
 import { registerAltClickHandler, sleep } from '~/utils'
 import { handleAddStudent } from './add-student'
 import { handleProfileUpdate } from './profile-update'
 import { completeStudentGeneralProfile } from './profile-update/profile.step-1'
-import { getSdClipboardStudents, getUdiseStudent, refreshShalaDarpanDetails } from './utils'
 
 export default {
   matches: ['https://sdms.udiseplus.gov.in/*'],
@@ -37,7 +41,7 @@ function registerGlobalListeners(signal: AbortSignal) {
   // refresh shaladarpan cache details
   const schoolHead = registerAltClickHandler(
     'app-welcome-user-details1 ul.WelcomeSchool',
-    refreshShalaDarpanDetails,
+    resetStudentDetailsFromClipboard,
     signal,
   )
   if (schoolHead) {
@@ -49,12 +53,12 @@ function completeActiveStudentsGeneralProfile(signal: AbortSignal) {
   const listH4 = registerAltClickHandler(
     'app-listallstudent-cy .card-header h4',
     async () => {
-      const students = await getSdClipboardStudents()
+      const students = await getStudentsFromClipboard()
 
       for (const s of students) {
         if (!/^\d/.test(s.udisePen)) continue
 
-        const udiseStudent = await getUdiseStudent(s.udisePen)
+        const udiseStudent = await getStudentByPen(s.udisePen)
         if (udiseStudent.formStatus > 0) continue
 
         await completeStudentGeneralProfile(udiseStudent, s)

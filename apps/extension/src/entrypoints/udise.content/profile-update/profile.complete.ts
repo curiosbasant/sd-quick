@@ -1,5 +1,6 @@
+import { getStudentDetailByPen } from '~/features/shaladarpan/query'
+import { getStudentByPen } from '~/features/udise/query'
 import { randomBetween, sleep } from '~/utils'
-import { getShalaDarpanStudent, getUdiseStudent } from '../utils'
 import { completeStudentGeneralProfile } from './profile.step-1'
 import { completeStudentEnrolmentProfile } from './profile.step-2'
 import { completeStudentFacilityProfile } from './profile.step-3'
@@ -27,8 +28,8 @@ export async function completeStudentProfile(pen: string, tr?: HTMLTableRowEleme
 }
 
 async function abc(pen: string, tr?: HTMLTableRowElement) {
-  const sdStudent = await getShalaDarpanStudent(pen)
-  const udiseStudent = await getUdiseStudent(pen)
+  const sdStudent = await getStudentDetailByPen(pen)
+  const udiseStudent = await getStudentByPen(pen)
 
   const steps =
     udiseStudent.classId === 9 || udiseStudent.classId === 10 ?

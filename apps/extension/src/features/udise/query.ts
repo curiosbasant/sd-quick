@@ -1,0 +1,41 @@
+import type { UdiseStudent } from './types'
+import { udiseGet } from './utils/request'
+
+export function getSchoolId(): string | null {
+  const raw = sessionStorage.getItem('userDetails')
+  return raw && JSON.parse(raw)?.userRegionId
+}
+
+export async function getAllActiveStudents() {
+  const result = await udiseGet<UdiseStudent[]>(
+    `https://sdms.udiseplus.gov.in/p2/api/cy/students/all/${getSchoolId()}`,
+  )
+  if (result.status) return result.data
+  throw new Error(`Failed to get all active students!`)
+}
+
+export async function getClassStudents(cls: number) {
+  const result = await udiseGet<UdiseStudent[]>(
+    `https://sdms.udiseplus.gov.in/p2/api/cy/students/${getSchoolId()}/${cls}`,
+  )
+  if (result.status) return result.data
+  throw new Error(`Failed to get class students!`)
+}
+
+export async function getStudentByPen(pen: string) {
+  const cacheSize = window.__udise_student_cache?.size ?? 0
+  if (cacheSize === 0) await cacheAllActiveStudents()
+
+  const student = window.__udise_student_cache?.get(pen)
+  if (student) return student
+
+  throw new Error(`Failed to get student by pen ${pen}`)
+}
+
+async function cacheAllActiveStudents() {
+  const activeStudents = await getAllActiveStudents()
+  window.__udise_student_cache = new Map()
+  for (const student of activeStudents) {
+    window.__udise_student_cache.set(student.studentCodeNat, student)
+  }
+}

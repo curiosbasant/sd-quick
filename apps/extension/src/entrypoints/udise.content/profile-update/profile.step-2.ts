@@ -1,9 +1,10 @@
-import { handleResult, UdiseClassStudent, udiseGet, udisePost } from '../utils'
+import type { UdiseStudent } from '~/features/udise/types'
+import { handleResult, udiseGet, udisePost } from '~/features/udise/utils/request'
 
 export type Step2 = 'srn' | 'doa' | 'rollNumber'
 
 export async function completeStudentEnrolmentProfile(
-  profile: UdiseClassStudent,
+  profile: UdiseStudent,
   payload: Record<Step2, string>,
 ) {
   if (!payload.rollNumber) throw new Error('No roll number assigned!')
@@ -11,7 +12,7 @@ export async function completeStudentEnrolmentProfile(
   return handleResult(result, '☑️ Enrolment Profile Completed!')
 }
 
-async function abc(profile: UdiseClassStudent, payload: Record<Step2, string>) {
+async function abc(profile: UdiseStudent, payload: Record<Step2, string>) {
   const result = await udiseGet<any>(
     `https://sdms.udiseplus.gov.in/p2/api/v2/students/enrolment/${profile.studentId}`,
   )

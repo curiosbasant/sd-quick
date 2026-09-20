@@ -1,9 +1,10 @@
-import { handleResult, UdiseClassStudent, udisePost } from '../utils'
+import type { UdiseStudent } from '~/features/udise/types'
+import { handleResult, udisePost } from '~/features/udise/utils/request'
 
 export type Step3 = 'schoolDistance' | 'age' | 'gender'
 
 export async function completeStudentFacilityProfile(
-  profile: UdiseClassStudent,
+  profile: UdiseStudent,
   payload: Record<Step3, string>,
 ) {
   const { heightCm, weightKg } = getRandomHeightWeight(

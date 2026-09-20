@@ -1,5 +1,7 @@
-import { sleep } from '~/utils'
-import { getSchoolId, getSdClipboardStudents, getUdiseClassStudents, udisePost } from './utils'
+import { getStudentsFromClipboard } from '~/features/shaladarpan/query'
+import { getClassStudents, getSchoolId } from '~/features/udise/query'
+import { udisePost } from '~/features/udise/utils/request'
+import { sleep } from '~/utils/general'
 
 export async function handleAddStudent() {
   const firstClassLabel = document.querySelector<HTMLTableCellElement>(
@@ -12,14 +14,11 @@ export async function handleAddStudent() {
 }
 
 async function addStudents() {
-  const studentsUdise = await getUdiseClassStudents(1)
-  if (!studentsUdise.status) return
-  const sdStudents = await getSdClipboardStudents()
+  const udiseStudents = await getClassStudents(1)
+  const sdStudents = await getStudentsFromClipboard()
 
   const studentsAdded = new Set(
-    studentsUdise.data.map((s) =>
-      (s.studentName + s.fatherName + s.motherName + s.dob).toLowerCase(),
-    ),
+    udiseStudents.map((s) => (s.studentName + s.fatherName + s.motherName + s.dob).toLowerCase()),
   )
 
   for (const s of sdStudents) {
@@ -63,5 +62,5 @@ async function addStudents() {
     await sleep()
   }
 
-  console.log('Adding students:', { sdStudents, s: studentsUdise.data })
+  console.log('Adding students:', { sdStudents, s: udiseStudents })
 }
