@@ -47,7 +47,7 @@ function processRow(rawRow: string) {
   return {
     udisePen: pen,
     srn,
-    doa: doa ? refineDateForUdise(doa) : '01/04/2026',
+    doa: refineDateForUdise(doa),
     standard,
     studentName,
     fName,
@@ -63,8 +63,12 @@ function processRow(rawRow: string) {
   }
 }
 function refineDateForUdise(date: string) {
-  const [day, month, year] = date.split('-')
-  return `${day.padStart(2, '0')}/${month.padStart(2, '0')}/${year.length === 2 ? '20' + year : year}`
+  try {
+    const [day, month, year] = date.split('-')
+    return `${day.padStart(2, '0')}/${month.padStart(2, '0')}/${year.length === 2 ? '20' + year : year}`
+  } catch {
+    return ''
+  }
 }
 
 export async function resetStudentDetailsFromClipboard() {

@@ -1,5 +1,6 @@
 import type { UdiseStudent } from '~/features/udise/types'
 import { handleResult, udiseGet, udisePost } from '~/features/udise/utils/request'
+import { getSessionStartDate } from '../query'
 
 export type Step2 = 'srn' | 'doa' | 'rollNumber'
 
@@ -25,7 +26,7 @@ async function abc(profile: UdiseStudent, payload: Record<Step2, string>) {
       academicStream: profile.classId > 10 ? 1 : 0, // arts
       admnNumber: payload.srn,
       rollNumber: payload.rollNumber,
-      admnStartDate: payload.doa,
+      admnStartDate: payload.doa || getSessionStartDate(),
       attendancePy,
       classPY, // class of previous year
       enrStatusPY, // previous year study status

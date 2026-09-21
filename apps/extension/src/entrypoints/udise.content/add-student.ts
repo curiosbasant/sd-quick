@@ -1,5 +1,5 @@
 import { getStudentsFromClipboard } from '~/features/shaladarpan/query'
-import { getClassStudents, getSchoolId } from '~/features/udise/query'
+import { getClassStudents, getSchoolId, getSessionStartDate } from '~/features/udise/query'
 import { udisePost } from '~/features/udise/utils/request'
 import { registerAltClickHandler, sleep } from '~/utils'
 
@@ -39,7 +39,7 @@ async function addStudents() {
       guardianName: '',
       uuid: 'dYTFqG+E/ynQ/+xBjkpmJA==', // AADHAR ID 999999999999
       nameAsUuid: '',
-      admnStartDate: s.doa,
+      admnStartDate: s.doa || getSessionStartDate(),
       studentCodeState: '',
       primaryMobile: s.mobileNumber,
       secondaryMobile: '',
@@ -52,7 +52,7 @@ async function addStudents() {
     } else {
       console.error(
         `❌ Failed to add student ${s.studentName} with SRNo ${s.srn}!\n Terminating...`,
-        result,
+        result.error,
       )
     }
 

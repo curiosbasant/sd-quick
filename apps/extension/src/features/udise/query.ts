@@ -6,6 +6,13 @@ export function getSchoolId(): string | null {
   return raw && JSON.parse(raw)?.userRegionId
 }
 
+export function getSessionStartDate() {
+  const raw = sessionStorage.getItem('commonDetails')
+  const sessionStartDate = raw && JSON.parse(raw)?.sessionStartDate
+  if (typeof sessionStartDate === 'string') return sessionStartDate
+  throw new Error('SessionStartDate not found')
+}
+
 export async function getAllActiveStudents() {
   const result = await udiseGet<UdiseStudent[]>(
     `https://sdms.udiseplus.gov.in/p2/api/cy/students/all/${getSchoolId()}`,
