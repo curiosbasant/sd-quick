@@ -1,8 +1,15 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
 import { sdRpc } from '~/features/shaladarpan/user-actions'
+import { getActiveTab } from '~/utils/extension'
 
-export const Route = createFileRoute('/')({ component: HomePage })
+export const Route = createFileRoute('/')({
+  async beforeLoad({}) {
+    const { url: tabUrl } = await getActiveTab()
+    if (tabUrl?.includes('udise')) throw redirect({ to: '/udise' })
+  },
+  component: HomePage,
+})
 
 function HomePage() {
   return (
