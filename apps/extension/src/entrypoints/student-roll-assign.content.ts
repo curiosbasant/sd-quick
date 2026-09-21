@@ -1,4 +1,5 @@
-import { ContentScriptDefinition } from 'wxt'
+import type { ContentScriptDefinition } from 'wxt'
+
 import { createButton } from '~/utils'
 
 export default {
