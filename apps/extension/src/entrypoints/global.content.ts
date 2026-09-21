@@ -2,27 +2,14 @@ import '~/assets/tailwind.css'
 
 import type { ContentScriptContext } from 'wxt/utils/content-script-context'
 
-import { makeRequest } from '~/features/shaladarpan/utils/request'
-import { createButton, downloadFile, resolveDocument, setFavicon } from '~/utils'
-import { onMessage } from '~/utils/messaging'
+import { sdRpcListener } from '~/features/shaladarpan/user-actions'
+import { createButton, setFavicon } from '~/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*'],
   main(ctx) {
-    onMessage('allPeeoEnrollment', async () => {
-      const peeoOptions = document.querySelector<HTMLSelectElement>('#ddlworkas')?.options
-      if (!peeoOptions) return
+    ctx.onInvalidated(sdRpcListener())
 
-      let csvStr = 'School Name,Total Boys,Total Girls,Total Students\n'
-      for (const opt of peeoOptions) {
-        const peeoCode = opt.value
-        if (peeoCode === '-1' || peeoCode.startsWith('PEEO')) continue
-        const schoolName = opt.textContent.trim()
-        const [totalBoys, totalGirls, totalStudents] = await getPeeoEnrollment(peeoCode)
-        csvStr += `${schoolName},${totalBoys},${totalGirls},${totalStudents}\n`
-      }
-      downloadFile(csvStr, 'all-peeo-enrollment.csv')
-    })
     setFavicon('/SD1/Home/Public2/assets/img/home-icon.png')
     autoDetectTabTitle()
 
@@ -41,15 +28,6 @@ export default defineContentScript({
     addGlobalStyles()
   },
 })
-
-async function getPeeoEnrollment(peeoCode: string): Promise<[string, string, string]> {
-  await makeRequest({ ctl00$ddlworkas: peeoCode })
-  const doc = await fetch('GenderWiseSchoolStudentReport.aspx').then(resolveDocument)
-  const totalBoys = doc.querySelector('#ContentPlaceHolder1_lbltotal_Boys')?.textContent || '0',
-    totalGirls = doc.querySelector('#ContentPlaceHolder1_lbltotal_Girls')?.textContent || '0',
-    totalStudents = doc.querySelector('#ContentPlaceHolder1_lbltotal_Stu')?.textContent || '0'
-  return [totalBoys, totalGirls, totalStudents]
-}
 
 function autoDetectTabTitle() {
   const title =
