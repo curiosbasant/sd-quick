@@ -15,7 +15,7 @@ export default {
           className: 'btn btn-info',
           title: 'Assign roll numbers in sequence for empty fields',
           children: 'Assign Rolls',
-          onClick: () => handleAssigningRolls(getClass()),
+          onClick: () => handleAssigningRolls(getClass(), getSection()),
           signal: ctx.signal,
         })
         con?.replaceChildren(generateButton)
@@ -27,11 +27,11 @@ export default {
   },
 } satisfies ContentScriptDefinition
 
-function handleAssigningRolls(classValue: number) {
+function handleAssigningRolls(classValue: number, sectionValue = 1) {
   const fields = document.querySelectorAll<HTMLInputElement>(
     '[id^=ContentPlaceHolder1_grdStudentRollGrid_RollNumberTextBox]',
   )
-  let maxRoll = classValue * 100
+  let maxRoll = (classValue * 10 + sectionValue) * 100
   for (const field of fields) {
     const value = +field.value
     if (value > maxRoll) maxRoll = value
@@ -47,4 +47,12 @@ function getClass() {
     document.querySelector<HTMLSelectElement>('#ContentPlaceHolder1_ddlClass')?.value
     || prompt('Enter Class')
   return classValue ? parseInt(classValue) : 0
+}
+
+function getSection() {
+  const sectionValue = document.querySelector<HTMLSelectElement>(
+    '#ContentPlaceHolder1_ddlSection',
+  )?.value
+
+  return sectionValue ? parseInt(sectionValue) : 1
 }
