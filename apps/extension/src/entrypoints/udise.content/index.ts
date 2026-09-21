@@ -10,10 +10,10 @@ export default {
     let cleanup = checkUrlHash(location.hash)
 
     ctx.addEventListener(window, 'wxt:locationchange', ({ newUrl }) => {
-      cleanup()
+      cleanup?.()
       cleanup = checkUrlHash(newUrl.hash)
     })
-    ctx.onInvalidated(cleanup)
+    ctx.onInvalidated(() => cleanup?.())
 
     ctx.onInvalidated(udiseRpcListener())
   },
@@ -21,10 +21,8 @@ export default {
 
 function checkUrlHash(hash: string) {
   if (/#\/school\/(\d+)\/viewStudentDetails\/cy\/(\d+)/.test(hash)) {
-    handleProfileUpdate()
+    return handleProfileUpdate()
   } else if (/#\/school\/(\d+)\/schoolDashboard\/cy/.test(hash)) {
-    handleAddStudent()
+    return handleAddStudent()
   }
-
-  return () => void 0
 }

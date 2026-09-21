@@ -3,7 +3,7 @@ import { registerAltClickHandler, sleep } from '~/utils'
 
 export function handleProfileUpdate() {
   // complete single student profile
-  registerAltClickHandler(
+  const unsubscriber1 = registerAltClickHandler(
     'app-student-tracking-cy div.example-container.table-responsive tbody',
     async (ev) => {
       const target = ev.target as HTMLElement
@@ -16,33 +16,42 @@ export function handleProfileUpdate() {
   )
 
   // complete all students in a class
-  registerAltClickHandler('app-student-tracking-cy ul.sectionSearch > li', async (ev) => {
-    const classSearchValue = (
-      (ev.currentTarget as HTMLElement)?.nextElementSibling?.firstElementChild as HTMLSelectElement
-    ).value
-    if (!classSearchValue) return
+  const unsubscriber2 = registerAltClickHandler(
+    'app-student-tracking-cy ul.sectionSearch > li',
+    async (ev) => {
+      const classSearchValue = (
+        (ev.currentTarget as HTMLElement)?.nextElementSibling
+          ?.firstElementChild as HTMLSelectElement
+      ).value
+      if (!classSearchValue) return
 
-    const rows = document.querySelectorAll<HTMLTableRowElement>(
-      'app-student-tracking-cy table > tbody > tr',
-    )
+      const rows = document.querySelectorAll<HTMLTableRowElement>(
+        'app-student-tracking-cy table > tbody > tr',
+      )
 
-    if (rows) {
-      for (const tr of rows) {
-        const pen = tr.querySelector('td:nth-child(2) p')?.textContent?.trim()
-        if (!pen) continue
+      if (rows) {
+        for (const tr of rows) {
+          const pen = tr.querySelector('td:nth-child(2) p')?.textContent?.trim()
+          if (!pen) continue
 
-        await completeStudentProfile(pen, tr)
+          await completeStudentProfile(pen, tr)
+        }
+      } else if (window.__udise_student_cache) {
+        for (const student of window.__udise_student_cache.values()) {
+          if (student.classId !== +classSearchValue) continue
+
+          await completeStudentProfile(student.studentCodeNat)
+        }
       }
-    } else if (window.__udise_student_cache) {
-      for (const student of window.__udise_student_cache.values()) {
-        if (student.classId !== +classSearchValue) continue
 
-        await completeStudentProfile(student.studentCodeNat)
-      }
-    }
+      console.log(`🎉 Class ${classSearchValue} is all complete!`)
+      await sleep(500)
+      alert(`🎉 Class ${classSearchValue} is all complete!`)
+    },
+  )
 
-    console.log(`🎉 Class ${classSearchValue} is all complete!`)
-    await sleep(500)
-    alert(`🎉 Class ${classSearchValue} is all complete!`)
-  })
+  return () => {
+    unsubscriber1?.()
+    unsubscriber2?.()
+  }
 }

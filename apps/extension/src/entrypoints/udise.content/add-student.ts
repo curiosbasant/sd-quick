@@ -1,16 +1,13 @@
 import { getStudentsFromClipboard } from '~/features/shaladarpan/query'
 import { getClassStudents, getSchoolId } from '~/features/udise/query'
 import { udisePost } from '~/features/udise/utils/request'
-import { sleep } from '~/utils'
+import { registerAltClickHandler, sleep } from '~/utils'
 
-export async function handleAddStudent() {
-  const firstClassLabel = document.querySelector<HTMLTableCellElement>(
+export function handleAddStudent() {
+  return registerAltClickHandler(
     '#collapse0 > div > div > table > tbody > tr > td:nth-child(1)',
+    addStudents,
   )
-  if (!firstClassLabel) console.error('school head not found!')
-  firstClassLabel?.addEventListener('click', async (ev) => {
-    if (ev.altKey) await addStudents()
-  })
 }
 
 async function addStudents() {
