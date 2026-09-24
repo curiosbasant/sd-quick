@@ -1,5 +1,7 @@
 import type { ContentScriptDefinition } from 'wxt'
+import type { ContentScriptContext } from '#imports'
 
+import { verifySession } from '~/features/udise/query'
 import { udiseRpcListener } from '~/features/udise/user-actions'
 import { schoolDashboardPage } from './page-school-dashboard'
 import { handleProfileUpdate } from './profile-update'
@@ -18,6 +20,7 @@ export default {
     ctx.onInvalidated(() => cleanup?.())
 
     ctx.onInvalidated(udiseRpcListener())
+    keepAuthSession(ctx)
   },
 } satisfies ContentScriptDefinition
 
@@ -27,4 +30,12 @@ function checkUrlHash(hash: string) {
   } else if (/#\/school\/(\d+)\/schoolDashboard\/cy/.test(hash)) {
     return schoolDashboardPage()
   }
+}
+
+function keepAuthSession(ctx: ContentScriptContext) {
+  const handler = () => {
+    document.body.click() // makes the page active, resets timer
+    verifySession()
+  }
+  ctx.setInterval(handler, 10 * 60 * 1000) // 10mins
 }

@@ -1,6 +1,10 @@
 import type { UdiseStudent } from './types'
 import { udiseGet } from './utils/request'
 
+export function verifySession() {
+  return udiseGet('/p2/check-session')
+}
+
 export function getSchoolId(): string | null {
   const raw = sessionStorage.getItem('userDetails')
   return raw && JSON.parse(raw)?.userRegionId
