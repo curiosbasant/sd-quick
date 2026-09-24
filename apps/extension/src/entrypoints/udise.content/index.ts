@@ -1,7 +1,7 @@
 import type { ContentScriptDefinition } from 'wxt'
 
 import { udiseRpcListener } from '~/features/udise/user-actions'
-import { handleAddStudent } from './add-student'
+import { schoolDashboardPage } from './page-school-dashboard'
 import { handleProfileUpdate } from './profile-update'
 
 export default {
@@ -11,7 +11,9 @@ export default {
 
     ctx.addEventListener(window, 'wxt:locationchange', ({ newUrl }) => {
       cleanup?.()
-      cleanup = checkUrlHash(newUrl.hash)
+      ctx.setTimeout(() => {
+        cleanup = checkUrlHash(newUrl.hash)
+      }, 500) // Wait for page load fully
     })
     ctx.onInvalidated(() => cleanup?.())
 
@@ -23,6 +25,6 @@ function checkUrlHash(hash: string) {
   if (/#\/school\/(\d+)\/viewStudentDetails\/cy\/(\d+)/.test(hash)) {
     return handleProfileUpdate()
   } else if (/#\/school\/(\d+)\/schoolDashboard\/cy/.test(hash)) {
-    return handleAddStudent()
+    return schoolDashboardPage()
   }
 }

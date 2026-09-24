@@ -13,6 +13,17 @@ export function getSessionStartDate() {
   throw new Error('SessionStartDate not found')
 }
 
+export function getPrePrimaryClassIdByName(className: string) {
+  const raw = sessionStorage.getItem('commonDetails')
+  const prePrimaryClasses = raw && JSON.parse(raw)?.prePrimaryClasses
+  if (typeof prePrimaryClasses !== 'object') throw new Error('prePrimaryClasses not found')
+  return Object.entries(prePrimaryClasses).find(([, value]) => value === className)?.[0]
+}
+
+export function convertSectionNameToId(sectionName: string) {
+  return sectionName.charCodeAt(0) - 'A'.charCodeAt(0) + 1
+}
+
 export async function getAllActiveStudents() {
   const result = await udiseGet<UdiseStudent[]>(
     `https://sdms.udiseplus.gov.in/p2/api/cy/students/all/${getSchoolId()}`,
@@ -21,7 +32,7 @@ export async function getAllActiveStudents() {
   throw new Error(`Failed to get all active students!`)
 }
 
-export async function getClassStudents(cls: number) {
+export async function getClassStudents(cls: number | string) {
   const result = await udiseGet<UdiseStudent[]>(
     `https://sdms.udiseplus.gov.in/p2/api/cy/students/${getSchoolId()}/${cls}`,
   )

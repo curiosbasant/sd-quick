@@ -1,4 +1,4 @@
-import { responseJson } from '~/utils'
+import { responseJson, sleep } from '~/utils'
 
 export function udiseGet<T>(
   url: string | URL,
@@ -54,6 +54,38 @@ export function udisePost<T>(url: string | URL, payload: unknown) {
   }).then<UdiseResult<T>>(responseJson)
 }
 
+export async function requestWithFallbacks<T extends Record<string, unknown>>(
+  url: string | URL,
+  payload: T,
+  fallbacksByError: Record<string, Partial<T>[]>,
+) {
+  let currentPayload = payload
+  let result = await udisePost(url, payload)
+  const results: [UdiseResult, ...UdiseResult[]] = [result]
+
+  resolveError: while (!result.status) {
+    const errorType = result.error.type
+    const fallbackPayloads = fallbacksByError[errorType]
+    if (!fallbackPayloads) break
+
+    for (const fallbackPayload of fallbackPayloads) {
+      await sleep(1500)
+      const nextPayload = { ...currentPayload, ...fallbackPayload }
+      result = await udisePost(url, nextPayload)
+      results.push(result)
+      if (result.status) return results
+      if (result.error.type !== errorType) {
+        currentPayload = nextPayload
+        continue resolveError
+      }
+    }
+    // all the fallbacks are exhausted with same error type
+    break
+  }
+
+  return results
+}
+
 export function handleResult<T>(result: UdiseResult, message: T) {
   if (result.status) return message
   const fieldErrorMessages =
@@ -73,7 +105,11 @@ export type UdiseResult<T = any> =
       status: false
       error: {
         message: string
-        type: string
+        type:
+          | 'apaar_gen_error'
+          | 'error_duplicate_student_mobile_maximum_use'
+          | 'error_duplicate_student_name_mobile'
+          | (string & {})
         data?: {
           errorFields: Record<string, string>
         }

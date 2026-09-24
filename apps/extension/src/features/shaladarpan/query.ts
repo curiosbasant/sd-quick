@@ -31,6 +31,7 @@ function processRow(rawRow: string) {
     srn,
     doa,
     standard,
+    section,
     studentName,
     fName,
     mName,
@@ -43,12 +44,14 @@ function processRow(rawRow: string) {
     age,
     schoolDistance,
   ] = rawRow.split('\t')
+  if (typeof schoolDistance === 'undefined') throw new Error('Insufficient Row Data')
 
   return {
     udisePen: pen,
     srn,
     doa: refineDateForUdise(doa),
     standard,
+    section,
     studentName,
     fName,
     mName,
