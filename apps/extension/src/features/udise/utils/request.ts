@@ -4,7 +4,7 @@ export function udiseGet<T>(
   url: string | URL,
   payload?: string[][] | Record<string, string> | string | URLSearchParams,
 ) {
-  let modifiedUrl = url
+  let modifiedUrl = resolveUrlString(url)
   if (payload) {
     modifiedUrl = typeof url === 'string' ? new URL(url) : url
     const searchParams = new URLSearchParams(payload)
@@ -34,7 +34,7 @@ export function udiseGet<T>(
 }
 
 export function udisePost<T>(url: string | URL, payload: unknown) {
-  return fetch(url, {
+  return fetch(resolveUrlString(url), {
     headers: {
       accept: 'application/json, text/plain, */*',
       'accept-language': 'en-IN,en;q=0.9,hi;q=0.8',
@@ -52,6 +52,11 @@ export function udisePost<T>(url: string | URL, payload: unknown) {
     mode: 'cors',
     credentials: 'include',
   }).then<UdiseResult<T>>(responseJson)
+}
+
+function resolveUrlString(url: string | URL) {
+  if (typeof url !== 'string' || url.startsWith('/p2')) return url
+  return `/p2/api/${url}`
 }
 
 export async function requestWithFallbacks<T extends Record<string, unknown>>(

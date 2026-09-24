@@ -25,17 +25,13 @@ export function convertSectionNameToId(sectionName: string) {
 }
 
 export async function getAllActiveStudents() {
-  const result = await udiseGet<UdiseStudent[]>(
-    `https://sdms.udiseplus.gov.in/p2/api/cy/students/all/${getSchoolId()}`,
-  )
+  const result = await udiseGet<UdiseStudent[]>(`cy/students/all/${getSchoolId()}`)
   if (result.status) return result.data
   throw new Error(`Failed to get all active students!`)
 }
 
 export async function getClassStudents(cls: number | string) {
-  const result = await udiseGet<UdiseStudent[]>(
-    `https://sdms.udiseplus.gov.in/p2/api/cy/students/${getSchoolId()}/${cls}`,
-  )
+  const result = await udiseGet<UdiseStudent[]>(`cy/students/${getSchoolId()}/${cls}`)
   if (result.status) return result.data
   throw new Error(`Failed to get class students!`)
 }

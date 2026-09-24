@@ -9,39 +9,36 @@ export async function completeStudentFacilityProfile(
 ) {
   const { heightCm, weightKg } = getRandomHeightWeight(+payload.age, payload.gender as 'M')
 
-  const result = await udisePost(
-    `https://sdms.udiseplus.gov.in/p2/api/v2/AY/students/facility/${profile.studentId}`,
-    {
-      schoolId: profile.schoolId,
-      facilityYn: '1',
-      facProvided: calculateFacilitiesProvided(
-        profile.classId,
-        +payload.schoolDistance,
-        payload.gender === 'F',
-      ),
-      facProvidedCwsnYn: 9, // disabled
-      facProvidedCwsn: null,
-      screenedForSld: 2,
-      sldType: 9,
-      screenedForAsd: 2,
-      screenedForAdhd: 2,
-      giftedChildrenYn: '2',
-      olympdsNlc: 2,
-      nccNssYn: 2,
-      digitalCapableYn: +payload.age > 12 ? 1 : 2,
-      weightInKg: weightKg,
-      heightInCm: heightCm,
-      distanceFrmSchool: sdToUdiseDistance(+payload.schoolDistance),
-      parentEducation: getRandomParentEducation(),
-      motherUuid: '',
-      guardianUuid: '',
-      stateSpecificUuidType: 2,
-      motherUuidUpdateYN: 9,
-      guardianUuidUpdateYN: 9,
-      fatherUuid: '',
-      fatherUuidUpdateYN: 9,
-    },
-  )
+  const result = await udisePost(`v2/AY/students/facility/${profile.studentId}`, {
+    schoolId: profile.schoolId,
+    facilityYn: '1',
+    facProvided: calculateFacilitiesProvided(
+      profile.classId,
+      +payload.schoolDistance,
+      payload.gender === 'F',
+    ),
+    facProvidedCwsnYn: 9, // disabled
+    facProvidedCwsn: null,
+    screenedForSld: 2,
+    sldType: 9,
+    screenedForAsd: 2,
+    screenedForAdhd: 2,
+    giftedChildrenYn: '2',
+    olympdsNlc: 2,
+    nccNssYn: 2,
+    digitalCapableYn: +payload.age > 12 ? 1 : 2,
+    weightInKg: weightKg,
+    heightInCm: heightCm,
+    distanceFrmSchool: sdToUdiseDistance(+payload.schoolDistance),
+    parentEducation: getRandomParentEducation(),
+    motherUuid: '',
+    guardianUuid: '',
+    stateSpecificUuidType: 2,
+    motherUuidUpdateYN: 9,
+    guardianUuidUpdateYN: 9,
+    fatherUuid: '',
+    fatherUuidUpdateYN: 9,
+  })
   return handleResult(result, '☑️ Facility Profile Completed!')
 }
 

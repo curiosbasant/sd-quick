@@ -14,31 +14,26 @@ export async function completeStudentEnrolmentProfile(
 }
 
 async function abc(profile: UdiseStudent, payload: Record<Step2, string>) {
-  const result = await udiseGet<any>(
-    `https://sdms.udiseplus.gov.in/p2/api/v2/students/enrolment/${profile.studentId}`,
-  )
+  const result = await udiseGet<any>(`v2/students/enrolment/${profile.studentId}`)
   if (!result.status) return result
 
   const { attendancePy, classPY, enrStatusPY, examMarksPy, examResultPy, enrUnder } = result.data
-  return udisePost(
-    `https://sdms.udiseplus.gov.in/p2/api/v2/students/enrolment/${profile.studentId}`,
-    {
-      academicStream: profile.classId > 10 ? 1 : 0, // arts
-      admnNumber: payload.srn,
-      rollNumber: payload.rollNumber,
-      admnStartDate: payload.doa || getSessionStartDate(),
-      attendancePy,
-      classPY, // class of previous year
-      enrStatusPY, // previous year study status
-      examMarksPy,
-      examResultPy,
-      schoolId: profile.schoolId,
-      studentId: profile.studentId,
-      moiId: 4, // medium of instruction, hindi
-      languageGroup: profile.classId < 6 || profile.classId > 10 ? 1001 : 1006, // hindi_english,hindi_english_sanskrit
-      subjectGroup: profile.classId > 10 ? [101, 103, 129] : [], // hindi, history, political science
-      certifiedCheckCount: 0,
-      enrUnder,
-    },
-  )
+  return udisePost(`v2/students/enrolment/${profile.studentId}`, {
+    academicStream: profile.classId > 10 ? 1 : 0, // arts
+    admnNumber: payload.srn,
+    rollNumber: payload.rollNumber,
+    admnStartDate: payload.doa || getSessionStartDate(),
+    attendancePy,
+    classPY, // class of previous year
+    enrStatusPY, // previous year study status
+    examMarksPy,
+    examResultPy,
+    schoolId: profile.schoolId,
+    studentId: profile.studentId,
+    moiId: 4, // medium of instruction, hindi
+    languageGroup: profile.classId < 6 || profile.classId > 10 ? 1001 : 1006, // hindi_english,hindi_english_sanskrit
+    subjectGroup: profile.classId > 10 ? [101, 103, 129] : [], // hindi, history, political science
+    certifiedCheckCount: 0,
+    enrUnder,
+  })
 }
