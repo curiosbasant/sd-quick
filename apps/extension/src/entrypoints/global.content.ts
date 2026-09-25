@@ -2,12 +2,14 @@ import '~/assets/tailwind.css'
 
 import type { ContentScriptContext } from 'wxt/utils/content-script-context'
 
+import { hideHiddenNavbarItems } from '~/features/shaladarpan/navbar-item-toggle'
 import { sdRpcListener } from '~/features/shaladarpan/user-actions'
 import { createButton, setFavicon } from '~/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*'],
-  main(ctx) {
+  async main(ctx) {
+    hideHiddenNavbarItems()
     ctx.onInvalidated(sdRpcListener())
 
     setFavicon('/SD1/Home/Public2/assets/img/home-icon.png')

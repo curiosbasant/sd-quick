@@ -1,8 +1,11 @@
 import { downloadFile, resolveDocument } from '~/utils'
 import { createRemoteActions, type RemoteActions } from '~/utils/lib/create-message-listener'
+import { getNavbarItemList, toggleNavbarItemById } from './navbar-item-toggle'
 import { makeRequest } from './utils/request'
 
 const actions = {
+  getNavbarItemList,
+  toggleNavbarItemById,
   async downloadPeeoStudentEnrollment() {
     const peeoOptions = document.querySelector<HTMLSelectElement>('#ddlworkas')?.options
     if (!peeoOptions) return

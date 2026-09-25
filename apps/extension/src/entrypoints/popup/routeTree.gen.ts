@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConfigHeaderNavbarRouteImport } from './routes/config-header-navbar'
 import { Route as UdiseIndexRouteImport } from './routes/udise/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfigHeaderNavbarRoute = ConfigHeaderNavbarRouteImport.update({
+  id: '/config-header-navbar',
+  path: '/config-header-navbar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UdiseIndexRoute = UdiseIndexRouteImport.update({
@@ -25,27 +31,31 @@ const UdiseIndexRoute = UdiseIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/config-header-navbar': typeof ConfigHeaderNavbarRoute
   '/udise/': typeof UdiseIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/config-header-navbar': typeof ConfigHeaderNavbarRoute
   '/udise': typeof UdiseIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/config-header-navbar': typeof ConfigHeaderNavbarRoute
   '/udise/': typeof UdiseIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/udise/'
+  fullPaths: '/' | '/config-header-navbar' | '/udise/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/udise'
-  id: '__root__' | '/' | '/udise/'
+  to: '/' | '/config-header-navbar' | '/udise'
+  id: '__root__' | '/' | '/config-header-navbar' | '/udise/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConfigHeaderNavbarRoute: typeof ConfigHeaderNavbarRoute
   UdiseIndexRoute: typeof UdiseIndexRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/config-header-navbar': {
+      id: '/config-header-navbar'
+      path: '/config-header-navbar'
+      fullPath: '/config-header-navbar'
+      preLoaderRoute: typeof ConfigHeaderNavbarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/udise/': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConfigHeaderNavbarRoute: ConfigHeaderNavbarRoute,
   UdiseIndexRoute: UdiseIndexRoute,
 }
 export const routeTree = rootRouteImport
