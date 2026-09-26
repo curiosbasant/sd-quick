@@ -60,10 +60,7 @@ const config = {
     {
       files: 'apps/extension/src/entrypoints/popup/**',
       options: {
-        tailwindStylesheet: path.join(
-          import.meta.dirname,
-          '../../apps/extension/src/entrypoints/popup/tailwind.css',
-        ),
+        tailwindStylesheet: path.join(import.meta.dirname, '../../packages/ui/src/styles.css'),
       },
     },
     {

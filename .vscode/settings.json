@@ -17,9 +17,10 @@
       "apps/extension/src/entrypoints/*.content/**",
       "apps/extension/src/entrypoints/*.content.*"
     ],
-    "apps/extension/src/entrypoints/popup/tailwind.css": [
+    "packages/ui/src/styles.css": [
       "apps/extension/src/entrypoints/popup/index.html",
-      "apps/extension/src/entrypoints/popup/**/*.tsx"
+      "apps/extension/src/entrypoints/popup/**/*.tsx",
+      "packages/ui/src/components/*.tsx"
     ],
     "apps/mobile/src/styles.css": "apps/mobile/src/**/*.tsx"
   }

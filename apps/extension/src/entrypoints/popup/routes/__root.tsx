@@ -1,4 +1,4 @@
-import '../tailwind.css'
+import '@sd-quick/ui/styles.css'
 
 import { createRootRoute, Outlet } from '@tanstack/react-router'
 
