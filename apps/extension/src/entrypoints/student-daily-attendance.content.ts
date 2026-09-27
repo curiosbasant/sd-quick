@@ -1,5 +1,5 @@
 import { makeRequest } from '~/features/shaladarpan/utils/request'
-import { randomBetween } from '~/utils'
+import { randomBetween } from '~/lib/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/StudentDailypresence.aspx'],

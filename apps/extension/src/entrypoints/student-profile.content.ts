@@ -1,4 +1,4 @@
-import { createButton, downloadFile } from '~/utils'
+import { createButton, downloadFile } from '~/lib/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/SchoolStudentProfiles_New.aspx'],

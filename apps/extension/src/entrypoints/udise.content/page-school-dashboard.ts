@@ -7,7 +7,7 @@ import {
   getSessionStartDate,
 } from '~/features/udise/query'
 import { requestWithFallbacks } from '~/features/udise/utils/request'
-import { sleep } from '~/utils'
+import { sleep } from '~/lib/utils'
 
 export function schoolDashboardPage() {
   // View Section Wise
@@ -52,13 +52,14 @@ async function addAllStudentsInClass(classId: string | number, section: string) 
   console.log('Adding students:', { sdStudents, s: udiseStudents })
 
   for (const s of sdStudents) {
-    if (s.standard !== classId && s.section !== section) continue
+    if (s.udisePen || (s.standard !== classId && s.section !== section)) continue
 
     const key = (s.studentName + s.fName + s.mName + s.dob.replace(/-/g, '/')).toLowerCase()
     if (studentsAdded.has(key)) {
       console.log(`⏭️ Student ${s.studentName} already exists in UDISE+!\n Skipping...`)
       continue
     }
+
     await sleep(1500)
     const results = await requestWithFallbacks(
       'https://sdms.udiseplus.gov.in/p2/api/new-admission/AY',

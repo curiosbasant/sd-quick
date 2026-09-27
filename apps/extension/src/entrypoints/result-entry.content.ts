@@ -1,4 +1,4 @@
-import { createButton, observeElementPresence, randomBetween } from '~/utils'
+import { createButton, observeElementPresence, randomBetween } from '~/lib/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/StudentAccess_MarksEnter_School.aspx'],

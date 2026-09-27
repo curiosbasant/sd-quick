@@ -1,5 +1,5 @@
-import { downloadFile, resolveDocument } from '~/utils'
-import { createRemoteActions, type RemoteActions } from '~/utils/lib/create-message-listener'
+import { createRemoteActions, type RemoteActions } from '~/lib/create-message-listener'
+import { downloadFile, resolveDocument } from '~/lib/utils'
 import { getNavbarItemList, toggleNavbarItemById } from './navbar-item-toggle'
 import { makeRequest } from './utils/request'
 

@@ -2,8 +2,8 @@ import {
   getStudentsFromClipboard,
   resetStudentDetailsFromClipboard,
 } from '~/features/shaladarpan/query'
-import { sleep } from '~/utils'
-import { createRemoteActions, type RemoteActions } from '~/utils/lib/create-message-listener'
+import { createRemoteActions, type RemoteActions } from '~/lib/create-message-listener'
+import { sleep } from '~/lib/utils'
 import { completeStudentGeneralProfile } from './profile-update/profile.step-1'
 import { getStudentByPen } from './query'
 

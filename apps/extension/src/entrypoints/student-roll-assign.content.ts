@@ -1,6 +1,6 @@
 import type { ContentScriptDefinition } from 'wxt'
 
-import { createButton } from '~/utils'
+import { createButton } from '~/lib/utils'
 
 export default {
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/RMSA_StudentRollNo.aspx'],

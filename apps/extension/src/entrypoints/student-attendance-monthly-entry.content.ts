@@ -1,5 +1,5 @@
 import { makeRequest } from '~/features/shaladarpan/utils/request'
-import { createButton, downloadFile, formatOrdinal, scrapeTable } from '~/utils'
+import { createButton, downloadFile, formatOrdinal, scrapeTable } from '~/lib/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/StudentAttendence.aspx'],

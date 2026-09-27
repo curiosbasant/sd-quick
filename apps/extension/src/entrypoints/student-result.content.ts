@@ -1,7 +1,7 @@
 import type { ContentScriptDefinition } from 'wxt'
 
 import { makeCachedRequest } from '~/features/shaladarpan/utils/request'
-import { createButton, printContent, processInParallel } from '~/utils'
+import { createButton, printContent, processInParallel } from '~/lib/utils'
 
 export default {
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/AllStudentResult.aspx'],

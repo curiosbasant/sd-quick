@@ -1,4 +1,4 @@
-import { createButton, observeElementPresence } from '~/utils'
+import { createButton, observeElementPresence } from '~/lib/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/Staff_DailyAttendanceEntry.aspx'],

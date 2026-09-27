@@ -1,7 +1,7 @@
 import type { ContentScriptDefinition } from 'wxt'
 
 import { makeCachedRequest, makeRequest } from '~/features/shaladarpan/utils/request'
-import { processInParallel } from '~/utils'
+import { processInParallel } from '~/lib/utils'
 
 declare global {
   interface Window {

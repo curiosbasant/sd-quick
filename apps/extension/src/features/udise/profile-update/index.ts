@@ -1,6 +1,6 @@
 import { getStudentDetailByPen } from '~/features/shaladarpan/query'
 import { getStudentByPen } from '~/features/udise/query'
-import { randomBetween, sleep } from '~/utils'
+import { randomBetween, sleep } from '~/lib/utils'
 import { completeStudentGeneralProfile } from './profile.step-1'
 import { completeStudentEnrolmentProfile } from './profile.step-2'
 import { completeStudentFacilityProfile } from './profile.step-3'

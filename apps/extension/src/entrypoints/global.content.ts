@@ -4,7 +4,7 @@ import type { ContentScriptContext } from 'wxt/utils/content-script-context'
 
 import { hideHiddenNavbarItems } from '~/features/shaladarpan/navbar-item-toggle'
 import { sdRpcListener } from '~/features/shaladarpan/user-actions'
-import { createButton, setFavicon } from '~/utils'
+import { createButton, setFavicon } from '~/lib/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*'],

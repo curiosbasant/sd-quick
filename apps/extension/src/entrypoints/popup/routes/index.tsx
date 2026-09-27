@@ -1,7 +1,7 @@
 import { createFileRoute, Link, redirect } from '@tanstack/react-router'
 
 import { sdRpc } from '~/features/shaladarpan/user-actions'
-import { getActiveTab } from '~/utils/extension'
+import { getActiveTab } from '~/lib/utils/extension'
 
 export const Route = createFileRoute('/')({
   async beforeLoad({}) {

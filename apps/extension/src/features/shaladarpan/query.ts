@@ -1,4 +1,4 @@
-import { readClipboardText } from '~/utils'
+import { readClipboardText } from '~/lib/utils'
 
 export async function getStudentsFromClipboard() {
   const studentProfileRaw =

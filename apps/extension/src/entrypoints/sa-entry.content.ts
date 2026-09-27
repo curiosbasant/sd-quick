@@ -1,4 +1,4 @@
-import { createButton, randomBetween, setFormElementValue } from '~/utils'
+import { createButton, randomBetween, setFormElementValue } from '~/lib/utils'
 
 const favs: Record<string, string[]> = {
   ctl00$ContentPlaceHolder1$txtkhel: [

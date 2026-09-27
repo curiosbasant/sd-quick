@@ -1,7 +1,7 @@
 import type { ContentScriptDefinition } from 'wxt'
 
 import { makeRequest } from '~/features/shaladarpan/utils/request'
-import { createButton, sleep } from '~/utils'
+import { createButton, sleep } from '~/lib/utils'
 
 export default {
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/SKBK_Student_SAReportCard_Final_*.aspx'],

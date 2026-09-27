@@ -1,5 +1,5 @@
 import { completeStudentProfile } from '~/features/udise/profile-update'
-import { registerAltClickHandler, sleep } from '~/utils'
+import { registerAltClickHandler, sleep } from '~/lib/utils'
 
 export function handleProfileUpdate() {
   // complete single student profile

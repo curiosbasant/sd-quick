@@ -1,4 +1,4 @@
-import { parseHtmlString, resolveDocument } from '~/utils'
+import { parseHtmlString, resolveDocument } from '~/lib/utils'
 
 export async function makeCachedRequest(
   key: string,

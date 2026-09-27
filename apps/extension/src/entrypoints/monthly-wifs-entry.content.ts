@@ -1,4 +1,4 @@
-import { createButton, randomBetween } from '~/utils'
+import { createButton, randomBetween } from '~/lib/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/RMSA_SChoolMonthly_NP_tablets.aspx'],

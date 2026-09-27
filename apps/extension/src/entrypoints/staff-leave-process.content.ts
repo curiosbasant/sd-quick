@@ -1,4 +1,4 @@
-import { observeElementPresence, observeShiftKey } from '~/utils'
+import { observeElementPresence, observeShiftKey } from '~/lib/utils'
 
 export default defineContentScript({
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/Staff_LeaveApproval.aspx'],

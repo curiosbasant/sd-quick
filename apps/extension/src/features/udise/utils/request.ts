@@ -1,4 +1,4 @@
-import { responseJson, sleep } from '~/utils'
+import { responseJson, sleep } from '~/lib/utils'
 
 export function udiseGet<T>(
   url: string | URL,

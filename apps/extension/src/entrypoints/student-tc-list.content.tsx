@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ContentScriptDefinition } from 'wxt'
 
-import { createButton, mountWithReact } from '~/utils'
+import { createButton, mountWithReact } from '~/lib/utils'
 
 export default {
   matches: ['https://rajshaladarpan.rajasthan.gov.in/*/SchoolTcReport.aspx'],
