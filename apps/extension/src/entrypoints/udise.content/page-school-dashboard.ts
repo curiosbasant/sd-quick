@@ -1,4 +1,3 @@
-import { getStudentsFromClipboard } from '~/features/shaladarpan/query'
 import {
   convertSectionNameToId,
   getClassStudents,
@@ -6,6 +5,7 @@ import {
   getSchoolId,
   getSessionStartDate,
 } from '~/features/udise/query'
+import { getSavedStudentsDetail } from '~/features/udise/sd-student-record'
 import { requestWithFallbacks } from '~/features/udise/utils/request'
 import { sleep } from '~/lib/utils'
 
@@ -42,7 +42,7 @@ function handleAddStudent(ev: PointerEvent) {
 }
 
 async function addAllStudentsInClass(classId: string | number, section: string) {
-  const sdStudents = await getStudentsFromClipboard()
+  const sdStudents = await getSavedStudentsDetail()
   const udiseStudents = await getClassStudents(classId)
 
   const studentsAdded = new Set(

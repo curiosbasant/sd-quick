@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 import { udiseRpc } from '~/features/udise/user-actions'
 
@@ -10,14 +10,11 @@ function RouteComponent() {
   return (
     <ul>
       <li>
-        <button
-          className='w-full rounded-md px-2 py-1 text-start text-sm hover:bg-orange-100'
-          onClick={async () => {
-            await udiseRpc.resetStudentDetailsFromClipboard()
-          }}
-          type='button'>
-          Reset ShalaDarpan Details
-        </button>
+        <Link
+          to='/udise/student-details'
+          className='block rounded-md px-2 py-1 text-start text-sm hover:bg-orange-100'>
+          Update Students Details
+        </Link>
       </li>
       <li>
         <button

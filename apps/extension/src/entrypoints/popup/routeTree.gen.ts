@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ConfigHeaderNavbarRouteImport } from './routes/config-header-navbar'
 import { Route as UdiseIndexRouteImport } from './routes/udise/index'
+import { Route as UdiseStudentDetailsRouteImport } from './routes/udise/student-details'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,34 +29,49 @@ const UdiseIndexRoute = UdiseIndexRouteImport.update({
   path: '/udise/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UdiseStudentDetailsRoute = UdiseStudentDetailsRouteImport.update({
+  id: '/udise/student-details',
+  path: '/udise/student-details',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/config-header-navbar': typeof ConfigHeaderNavbarRoute
+  '/udise/student-details': typeof UdiseStudentDetailsRoute
   '/udise/': typeof UdiseIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/config-header-navbar': typeof ConfigHeaderNavbarRoute
+  '/udise/student-details': typeof UdiseStudentDetailsRoute
   '/udise': typeof UdiseIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/config-header-navbar': typeof ConfigHeaderNavbarRoute
+  '/udise/student-details': typeof UdiseStudentDetailsRoute
   '/udise/': typeof UdiseIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/config-header-navbar' | '/udise/'
+  fullPaths:
+    '/' | '/config-header-navbar' | '/udise/student-details' | '/udise/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/config-header-navbar' | '/udise'
-  id: '__root__' | '/' | '/config-header-navbar' | '/udise/'
+  to: '/' | '/config-header-navbar' | '/udise/student-details' | '/udise'
+  id:
+    | '__root__'
+    | '/'
+    | '/config-header-navbar'
+    | '/udise/student-details'
+    | '/udise/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ConfigHeaderNavbarRoute: typeof ConfigHeaderNavbarRoute
+  UdiseStudentDetailsRoute: typeof UdiseStudentDetailsRoute
   UdiseIndexRoute: typeof UdiseIndexRoute
 }
 
@@ -82,12 +98,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UdiseIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/udise/student-details': {
+      id: '/udise/student-details'
+      path: '/udise/student-details'
+      fullPath: '/udise/student-details'
+      preLoaderRoute: typeof UdiseStudentDetailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ConfigHeaderNavbarRoute: ConfigHeaderNavbarRoute,
+  UdiseStudentDetailsRoute: UdiseStudentDetailsRoute,
   UdiseIndexRoute: UdiseIndexRoute,
 }
 export const routeTree = rootRouteImport

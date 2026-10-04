@@ -1,15 +1,12 @@
-import {
-  getStudentsFromClipboard,
-  resetStudentDetailsFromClipboard,
-} from '~/features/shaladarpan/query'
 import { createRemoteActions, type RemoteActions } from '~/lib/create-message-listener'
 import { sleep } from '~/lib/utils'
 import { completeStudentGeneralProfile } from './profile-update/profile.step-1'
 import { getStudentByPen } from './query'
+import { getSavedStudentsDetail } from './sd-student-record'
 
 const actions = {
   async completeActiveStudentsGeneralProfile() {
-    const students = await getStudentsFromClipboard()
+    const students = await getSavedStudentsDetail()
 
     for (const s of students) {
       if (!/^\d/.test(s.udisePen)) continue
@@ -23,7 +20,6 @@ const actions = {
     }
     console.log('☑️☑️ All done!')
   },
-  resetStudentDetailsFromClipboard,
 } satisfies RemoteActions
 
 export const { listen: udiseRpcListener, call: udiseRpc } = createRemoteActions('udise', actions, {
