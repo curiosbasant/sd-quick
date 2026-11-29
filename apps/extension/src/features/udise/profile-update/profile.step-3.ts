@@ -1,7 +1,7 @@
 import type { UdiseStudent } from '~/features/udise/types'
 import { handleResult, udisePost } from '~/features/udise/utils/request'
 
-export type Step3 = 'schoolDistance' | 'age' | 'gender'
+type Step3 = 'schoolDistance' | 'age' | 'gender'
 
 export async function completeStudentFacilityProfile(
   profile: UdiseStudent,
@@ -19,25 +19,14 @@ export async function completeStudentFacilityProfile(
     ),
     facProvidedCwsnYn: 9, // disabled
     facProvidedCwsn: null,
-    screenedForSld: 2,
-    sldType: 9,
-    screenedForAsd: 2,
-    screenedForAdhd: 2,
-    giftedChildrenYn: '2',
     olympdsNlc: 2,
-    nccNssYn: 2,
-    digitalCapableYn: +payload.age > 12 ? 1 : 2,
+    nccYn: 2,
+    nssYn: 2,
+    scoutsYn: 2,
     weightInKg: weightKg,
     heightInCm: heightCm,
     distanceFrmSchool: sdToUdiseDistance(+payload.schoolDistance),
     parentEducation: getRandomParentEducation(),
-    motherUuid: '',
-    guardianUuid: '',
-    stateSpecificUuidType: 2,
-    motherUuidUpdateYN: 9,
-    guardianUuidUpdateYN: 9,
-    fatherUuid: '',
-    fatherUuidUpdateYN: 9,
   })
   return handleResult(result, '☑️ Facility Profile Completed!')
 }
