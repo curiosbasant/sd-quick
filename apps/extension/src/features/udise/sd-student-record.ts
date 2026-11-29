@@ -66,10 +66,12 @@ function parseStudentRecord(rawRow: string) {
     dob,
     rollNumber,
     category,
+    religion,
     mobileNumber,
     address,
     age,
     schoolDistance,
+    vocational,
   ] = rawRow.split('\t')
   if (typeof schoolDistance === 'undefined') throw new Error('Insufficient Row Data')
 
@@ -86,10 +88,12 @@ function parseStudentRecord(rawRow: string) {
     dob: refineDateForUdise(dob),
     rollNumber,
     category,
+    religion,
     mobileNumber,
     address,
     age,
     schoolDistance,
+    vocational,
   }
 }
 

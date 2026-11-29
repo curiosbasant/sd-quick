@@ -1,7 +1,7 @@
 import type { UdiseStudent } from '~/features/udise/types'
 import { handleResult, requestWithFallbacks } from '~/features/udise/utils/request'
 
-export type Step1 = 'fName' | 'mName' | 'dob' | 'gender' | 'mobileNumber' | 'address' | 'category'
+type Step1 = 'fName' | 'mName' | 'dob' | 'gender' | 'mobileNumber' | 'address' | 'category'
 
 export async function completeStudentGeneralProfile(
   profile: UdiseStudent,
