@@ -11,12 +11,18 @@ export default function RootLayout() {
     <KeyboardProvider>
       <ReactQueryProvider>
         <StatusBar style='auto' />
-        <Stack>
-          <Stack.Screen name='index' options={{ title: 'Home' }} />
-          <Stack.Screen name='students/attendance/index' options={{ title: 'Select Month' }} />
-          <Stack.Screen name='students/marks/index' options={{ title: 'Select Subject' }} />
-        </Stack>
+        <RootStack />
       </ReactQueryProvider>
     </KeyboardProvider>
+  )
+}
+
+function RootStack() {
+  return (
+    <Stack>
+      <Stack.Screen name='index' options={{ title: 'Home' }} />
+      <Stack.Screen name='students/attendance/index' options={{ title: 'Select Month' }} />
+      <Stack.Screen name='students/marks/index' options={{ title: 'Select Subject' }} />
+    </Stack>
   )
 }

@@ -14,8 +14,7 @@
     "zip:chrome": "wxt zip -b chrome",
     "zip:edge": "wxt zip -b edge",
     "zip:firefox": "wxt zip -b firefox",
-    "lint": "tsc --noEmit",
-    "postinstall": "wxt prepare"
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
     "react": "^19.1.0",
