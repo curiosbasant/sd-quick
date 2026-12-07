@@ -16,7 +16,7 @@ export default defineConfig({
   },
   manifest({ mode }) {
     const manifest = {
-      permissions: ['storage'],
+      permissions: ['activeTab', 'storage'],
       // Get the next release version from `semantic-release`
       version_name: import.meta.env.EXT_VERSION ?? '0.0.0',
       name: 'ShalaDarpan Quick',
