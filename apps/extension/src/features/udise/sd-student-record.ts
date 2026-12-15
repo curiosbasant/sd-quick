@@ -4,7 +4,17 @@ const sdStudentRecordsStore = storage.defineItem<string[], { lastModified: numbe
 )
 
 export async function saveStudentRecords(studentRecordsRaw: string) {
-  const shouldBePen = studentRecordsRaw.split('\t', 1)[0]?.trim()
+  let records = studentRecordsRaw.split('\n').filter((row) => row.length > 10)
+
+  // remove header if exists
+  if (records[0].includes('SRNO')) records.splice(0, 1)
+
+  let shouldBePen = records[0].split('\t', 1)[0]?.trim()
+  if (shouldBePen === 'TRUE' || shouldBePen === 'FALSE') {
+    records = records.map((row) => row.slice(row[0] === 'T' ? 5 : 6))
+    shouldBePen = records[0].split('\t', 1)[0]?.trim()
+  }
+
   if (
     !/^\d{11}$/.test(shouldBePen)
     && !shouldBePen.startsWith('NA')
@@ -12,7 +22,6 @@ export async function saveStudentRecords(studentRecordsRaw: string) {
   )
     throw new Error(`Invalid student records format.\n\n${studentRecordsRaw.slice(0, 50)}...`)
 
-  const records = studentRecordsRaw.split('\n')
   await Promise.all([
     sdStudentRecordsStore.setValue(records),
     sdStudentRecordsStore.setMeta({ lastModified: Date.now() }),
@@ -90,7 +99,7 @@ function parseStudentRecord(rawRow: string) {
     category,
     religion,
     mobileNumber,
-    address,
+    address: address.replace(/[^a-zA-Z0-9\s\-_/(),]/g, ''), // remove special characters
     age,
     schoolDistance,
     vocational,
