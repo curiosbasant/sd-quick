@@ -1,5 +1,5 @@
 import type { UdiseStudent } from '~/features/udise/types'
-import { handleResult, udiseGet, udisePost } from '~/features/udise/utils/request'
+import { handleResult, requestWithFallbacks, udiseGet } from '~/features/udise/utils/request'
 import { getSessionStartDate } from '../query'
 
 type Step2 = 'srn' | 'doa' | 'rollNumber'
@@ -18,24 +18,35 @@ async function abc(profile: UdiseStudent, payload: Record<Step2, string>) {
   if (!result.status) return result
 
   const { attendancePy, classPY, enrStatusPY, examMarksPy, examResultPy } = result.data
-
-  return udisePost(`v2/students/enrolment/${profile.studentId}`, {
-    academicStream: profile.classId > 10 ? 1 : 0, // arts
-    admnNumber: payload.srn,
-    admnStartDate: payload.doa || getSessionStartDate(),
-    rollNumber: payload.rollNumber,
-    attendancePy,
-    classPY, // class of previous year
-    enrStatusPY, // previous year study status
-    examMarksPy,
-    examResultPy,
-    schoolId: profile.schoolId,
-    studentId: profile.studentId,
-    moiId: 4, // medium of instruction, hindi
-    academicCourse: 0,
-    ...getSubjects(profile.classId),
-    certifiedCheckCount: 0,
-  })
+  return requestWithFallbacks(
+    `v2/students/enrolment/${profile.studentId}`,
+    {
+      academicStream: profile.classId > 10 ? 1 : 0, // arts
+      admnNumber: payload.srn,
+      admnStartDate: payload.doa || getSessionStartDate(),
+      rollNumber: payload.rollNumber,
+      // previous year study status
+      ...(enrStatusPY === 0 && profile.classId === 1 ?
+        { enrStatusPY: 4 } // Not Studying,
+      : {
+          attendancePy,
+          classPY, // class of previous year
+          enrStatusPY,
+          examMarksPy,
+          examResultPy,
+        }),
+      schoolId: profile.schoolId,
+      studentId: profile.studentId,
+      moiId: 4, // medium of instruction, hindi
+      academicCourse: 0,
+      ...getSubjects(profile.classId),
+      certifiedCheckCount: 0,
+    },
+    {
+      // Student belongs to your school in previous academic year
+      form_validation_error: [{ enrStatusPY: 1 }],
+    },
+  ).then((results) => results.at(-1)!)
 }
 
 const getSubjects = (classNum: number) => {
