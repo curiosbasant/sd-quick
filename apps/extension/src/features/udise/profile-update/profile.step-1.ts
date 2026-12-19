@@ -1,17 +1,26 @@
 import type { UdiseStudent } from '~/features/udise/types'
 import { handleResult, requestWithFallbacks } from '~/features/udise/utils/request'
 
-type Step1 = 'fName' | 'mName' | 'dob' | 'gender' | 'mobileNumber' | 'address' | 'category'
+type Step1 =
+  | 'fName'
+  | 'mName'
+  | 'dob'
+  | 'gender'
+  | 'mobileNumber'
+  | 'address'
+  | 'category'
+  | 'studentAadharNumber'
+  | 'studentNameInAadhar'
 
 export async function completeStudentGeneralProfile(
   profile: UdiseStudent,
-  payload: Record<Step1, string>,
+  payload: Partial<Record<Step1, string>>,
 ) {
   const result = await abc(profile, payload)
   return handleResult(result, '☑️ General Profile Completed!')
 }
 
-async function abc(profile: UdiseStudent, payload: Record<Step1, string>) {
+async function abc(profile: UdiseStudent, payload: Partial<Record<Step1, string>>) {
   const results = await requestWithFallbacks(
     `cy/students/${profile.studentId}`,
     {
@@ -50,8 +59,8 @@ async function abc(profile: UdiseStudent, payload: Record<Step1, string>) {
       studentCodeState: profile.studentCodeState,
       bloodGroup: profile.bloodGroup || 9, // under investigation
       ageCheckSkipped: profile.ageCheckSkipped,
-      uuid: '',
-      nameAsUuid: '',
+      uuid: payload.studentAadharNumber || profile.uuid,
+      nameAsUuid: payload.studentNameInAadhar || profile.nameAsUuid,
       uuidUpdateYN: 2, //
       certifiedCheckCount: 0, //
     },
